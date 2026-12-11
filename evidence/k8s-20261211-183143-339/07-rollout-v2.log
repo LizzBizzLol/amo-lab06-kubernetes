@@ -1,0 +1,82 @@
+> docker --context desktop-linux build -t inference-api:v2.0 --build-arg MODEL_VERSION=v2.0 --build-arg FAULT_MODE=none app
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 368B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 2.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 59B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 64B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.1s done
+#5 DONE 0.1s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY main.py .
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 exporting manifest sha256:b38e22d20be202637e332a90dcb8b5eb67d67f1c8ed093a126add780f6ae3289 0.0s done
+#10 exporting config sha256:009a2df7bab306f5ad476e84cdd33127089ae069594e0770583cd7c454eed624
+#10 exporting config sha256:009a2df7bab306f5ad476e84cdd33127089ae069594e0770583cd7c454eed624 0.0s done
+#10 exporting attestation manifest sha256:9eb1e8bda1a0d4295ba3cbb2fd649fa4c1a208fee95304aea6fe2a1b40e9bc22 0.0s done
+#10 exporting manifest list sha256:1b1eacae0055fb1886cfe74b28c62812614ea0f13d86b9e9ca7d4cd2a846f85a 0.0s done
+#10 naming to docker.io/library/inference-api:v2.0 done
+#10 unpacking to docker.io/library/inference-api:v2.0 0.0s done
+#10 DONE 0.5s
+> docker --context desktop-linux image save --platform=linux/amd64 --output D:\АМО\lab06\evidence\k8s-20261211-183143-339\image-v2.0-none.tar inference-api:v2.0
+> minikube image load --overwrite=true D:\АМО\lab06\evidence\k8s-20261211-183143-339\image-v2.0-none.tar
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube apply -k k8s-v2
+namespace/ml-inference-student01 unchanged
+service/inference-api unchanged
+deployment.apps/inference-api configured
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get pods -l app=inference-api
+NAME                             READY   STATUS        RESTARTS   AGE
+inference-api-6c5dd46b6c-drvll   0/1     Terminating   0          40s
+inference-api-bd7d4d65f-v69bw    1/1     Running       0          8m45s
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 rollout status deployment/inference-api --timeout=180s
+Waiting for deployment "inference-api" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "inference-api" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "inference-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "inference-api" rollout to finish: 1 old replicas are pending termination...
+deployment "inference-api" successfully rolled out
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get pods -l app=inference-api -o wide
+NAME                             READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+inference-api-7ccdf8b8b4-2tb59   1/1     Running   0          11s   10.244.0.14   minikube   <none>           <none>
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get rs -l app=inference-api
+NAME                       DESIRED   CURRENT   READY   AGE
+inference-api-59f4fc9994   0         0         0       11m
+inference-api-695647f8cb   0         0         0       10m
+inference-api-6c5dd46b6c   0         0         0       51s
+inference-api-7ccdf8b8b4   1         1         1       11s
+inference-api-b69f8c4d6    0         0         0       9m4s
+inference-api-bd7d4d65f    0         0         0       8m56s
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 rollout history deployment/inference-api
+deployment.apps/inference-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+4         <none>
+5         <none>
+6         <none>
+

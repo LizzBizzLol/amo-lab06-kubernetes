@@ -1,0 +1,22 @@
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube apply -k k8s-ready
+namespace/ml-inference-student01 unchanged
+service/inference-api unchanged
+deployment.apps/inference-api configured
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get pods -l app=inference-api
+NAME                            READY   STATUS    RESTARTS   AGE
+inference-api-b69f8c4d6-2c5gt   1/1     Running   0          8s
+inference-api-bd7d4d65f-v69bw   0/1     Pending   0          0s
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 rollout status deployment/inference-api --timeout=180s
+Waiting for deployment "inference-api" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "inference-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "inference-api" rollout to finish: 1 old replicas are pending termination...
+deployment "inference-api" successfully rolled out
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get pods -l app=inference-api -o wide
+NAME                            READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+inference-api-bd7d4d65f-v69bw   1/1     Running   0          14s   10.244.0.11   minikube   <none>           <none>
+> curl.exe --silent --show-error --max-time 8 --output D:\АМО\lab06\evidence\k8s-20261211-183143-339\.response.tmp --write-out %{http_code} http://127.0.0.1:18086/health
+HTTP 200
+{"status":"ok"}
+> curl.exe --silent --show-error --max-time 8 --output D:\АМО\lab06\evidence\k8s-20261211-183143-339\.response.tmp --write-out %{http_code} http://127.0.0.1:18086/infer
+HTTP 500
+Internal Server Error

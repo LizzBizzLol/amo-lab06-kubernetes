@@ -1,0 +1,6 @@
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 scale deployment/inference-api --replicas=2
+deployment.apps/inference-api scaled
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get pods -l app=inference-api -o wide
+NAME                             READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+inference-api-59f4fc9994-9xn9p   1/1     Running   0          8s    10.244.0.3   minikube   <none>           <none>
+inference-api-59f4fc9994-gr26c   1/1     Running   0          3s    10.244.0.4   minikube   <none>           <none>

@@ -1,0 +1,158 @@
+> docker --context desktop-linux build -t inference-api:v1.0 --build-arg MODEL_VERSION=v1.0 --build-arg FAULT_MODE=none app
+2026/12/11 18:31:46 http2: server: error reading preface from client //./pipe/dockerDesktopLinuxEngine: file has already been closed
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 368B 0.1s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 3.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 53B 0.0s done
+#3 DONE 0.1s
+
+#4 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.1s done
+#4 DONE 0.1s
+
+#5 [2/5] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 1.20kB 0.0s done
+#6 DONE 0.1s
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 7.821 Collecting fastapi==0.115.0 (from -r requirements.txt (line 1))
+#8 8.517   Downloading fastapi-0.115.0-py3-none-any.whl.metadata (27 kB)
+#8 8.711 Collecting uvicorn==0.30.6 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#8 8.797   Downloading uvicorn-0.30.6-py3-none-any.whl.metadata (6.6 kB)
+#8 8.903 Collecting lorem==0.1.1 (from -r requirements.txt (line 3))
+#8 8.986   Downloading lorem-0.1.1-py3-none-any.whl.metadata (2.3 kB)
+#8 9.214 Collecting starlette<0.39.0,>=0.37.2 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#8 9.300   Downloading starlette-0.38.6-py3-none-any.whl.metadata (6.0 kB)
+#8 10.19 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#8 10.28   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#8 10.45      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 827.7 kB/s eta 0:00:00
+#8 10.61 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#8 10.70   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 10.84 Collecting click>=7.0 (from uvicorn==0.30.6->uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#8 10.92   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 11.03 Collecting h11>=0.8 (from uvicorn==0.30.6->uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#8 11.11   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 11.35 Collecting httptools>=0.5.0 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#8 11.43   Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#8 11.55 Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#8 11.63   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#8 11.90 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#8 11.98   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#8 12.28 Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#8 12.36   Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#8 12.90 Collecting watchfiles>=0.13 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#8 12.98   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#8 13.91 Collecting websockets>=10.4 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#8 14.00   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#8 14.12 Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 14.20   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 21.12 Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 21.20   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#8 21.33 Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 21.41   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 21.58 Collecting anyio<5,>=3.4.0 (from starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 21.66   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 21.83 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 21.91   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#8 22.02 Downloading fastapi-0.115.0-py3-none-any.whl (94 kB)
+#8 22.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.6/94.6 kB 1.1 MB/s eta 0:00:00
+#8 22.19 Downloading uvicorn-0.30.6-py3-none-any.whl (62 kB)
+#8 22.21    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 4.2 MB/s eta 0:00:00
+#8 22.29 Downloading lorem-0.1.1-py3-none-any.whl (5.0 kB)
+#8 22.38 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 22.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 1.3 MB/s eta 0:00:00
+#8 22.56 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 22.64 Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+#8 23.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 894.7 kB/s eta 0:00:00
+#8 23.28 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 23.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 884.8 kB/s eta 0:00:00
+#8 23.93 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 26.65    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 828.3 kB/s eta 0:00:00
+#8 26.73 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#8 26.84 Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+#8 27.79    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 868.0 kB/s eta 0:00:00
+#8 27.87 Downloading starlette-0.38.6-py3-none-any.whl (71 kB)
+#8 27.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.5/71.5 kB 831.3 kB/s eta 0:00:00
+#8 28.04 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 28.06    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 2.3 MB/s eta 0:00:00
+#8 28.14 Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+#8 32.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 843.3 kB/s eta 0:00:00
+#8 32.93 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#8 33.48    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 850.2 kB/s eta 0:00:00
+#8 33.62 Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#8 33.86    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 931.0 kB/s eta 0:00:00
+#8 33.95 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 34.19 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))': /packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl
+#8 34.78 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7f630bec3d90>: Failed to establish a new connection: [Errno -2] Name or service not known')': /packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl
+#8 35.85 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7f630bd1f7d0>: Failed to establish a new connection: [Errno -2] Name or service not known')': /packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl
+#8 37.86 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7f630bc4dc50>: Failed to establish a new connection: [Errno -2] Name or service not known')': /packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl
+#8 38.59 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 38.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 525.9 kB/s eta 0:00:00
+#8 38.96 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 39.07 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 39.17    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 738.4 kB/s eta 0:00:00
+#8 39.42 Installing collected packages: lorem, websockets, uvloop, typing-extensions, pyyaml, python-dotenv, idna, httptools, h11, click, annotated-types, uvicorn, typing-inspection, pydantic-core, anyio, watchfiles, starlette, pydantic, fastapi
+#8 43.38 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.0 h11-0.16.0 httptools-0.9.0 idna-3.22 lorem-0.1.1 pydantic-2.14.4 pydantic-core-2.50.5 python-dotenv-1.2.4 pyyaml-6.0.4 starlette-0.38.6 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.30.6 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
+#8 43.38 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 44.06 
+#8 44.06 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#8 44.06 [notice] To update, run: pip install --upgrade pip
+#8 DONE 45.3s
+
+#9 [5/5] COPY main.py .
+#9 DONE 0.2s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 3.9s done
+#10 exporting manifest sha256:0dc694651fcd2635c54c1b919e23e30506f584777bec9bb5e07301bd2c2c9410 0.0s done
+#10 exporting config sha256:98c42fdba23239c2694b959c94b2a0bf5e3f72532f641ab575909f358fdebe23 0.0s done
+#10 exporting attestation manifest sha256:79c2620020852a79b75c83584a815831610837cc59361371e1978fee77bd0528
+#10 exporting attestation manifest sha256:79c2620020852a79b75c83584a815831610837cc59361371e1978fee77bd0528 0.1s done
+#10 exporting manifest list sha256:a4cd9dfaee28e893950408f873cd35a43139f6f96adffe1cfb2d15ff92e53aa7 0.0s done
+#10 naming to docker.io/library/inference-api:v1.0 0.0s done
+#10 unpacking to docker.io/library/inference-api:v1.0
+#10 unpacking to docker.io/library/inference-api:v1.0 2.0s done
+#10 DONE 6.3s
+> docker --context desktop-linux image save --platform=linux/amd64 --output app\image-v1.0-none.tar inference-api:v1.0
+> minikube image load --overwrite=true app\image-v1.0-none.tar
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube apply -k k8s
+namespace/ml-inference-student01 created
+service/inference-api created
+deployment.apps/inference-api created
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 rollout status deployment/inference-api --timeout=180s
+Waiting for deployment "inference-api" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "inference-api" rollout to finish: 0 of 1 updated replicas are available...
+deployment "inference-api" successfully rolled out
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get all
+NAME                                 READY   STATUS    RESTARTS   AGE
+pod/inference-api-59f4fc9994-9xn9p   1/1     Running   0          3s
+
+NAME                    TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/inference-api   LoadBalancer   10.105.150.101   <pending>     80:31998/TCP   4s
+
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/inference-api   1/1     1            1           3s
+
+NAME                                       DESIRED   CURRENT   READY   AGE
+replicaset.apps/inference-api-59f4fc9994   1         1         1       3s
+> curl.exe --silent --show-error --max-time 8 --output D:\АМО\lab06\evidence\k8s-20261211-183143-339\.response.tmp --write-out %{http_code} http://127.0.0.1:18086/health
+HTTP 200
+{"status":"ok"}
+> curl.exe --silent --show-error --max-time 8 --output D:\АМО\lab06\evidence\k8s-20261211-183143-339\.response.tmp --write-out %{http_code} http://127.0.0.1:18086/infer
+HTTP 200
+{"model_version":"v1.0","result":"Labore quisquam dolorem velit eius aliquam."}

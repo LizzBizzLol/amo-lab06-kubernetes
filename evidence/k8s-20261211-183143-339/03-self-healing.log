@@ -1,0 +1,8 @@
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get pod inference-api-59f4fc9994-9xn9p
+NAME                             READY   STATUS    RESTARTS   AGE
+inference-api-59f4fc9994-9xn9p   1/1     Running   0          18s
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 delete pod inference-api-59f4fc9994-9xn9p --wait=true --timeout=90s
+pod "inference-api-59f4fc9994-9xn9p" deleted from ml-inference-student01 namespace
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get pods -l app=inference-api -o wide
+NAME                             READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+inference-api-59f4fc9994-hd7wf   1/1     Running   0          2s    10.244.0.7   minikube   <none>           <none>

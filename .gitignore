@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+model/model.pkl
+*.tar
+/data/*.csv
+.forward.*
+.response.tmp

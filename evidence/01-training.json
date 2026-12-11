@@ -1,0 +1,7 @@
+{
+  "train_rows": 712,
+  "test_rows": 179,
+  "age_median": 28.0,
+  "mae": 19.6754,
+  "r2": 0.3953
+}

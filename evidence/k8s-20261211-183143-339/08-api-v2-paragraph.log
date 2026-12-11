@@ -1,0 +1,3 @@
+> curl.exe --silent --show-error --max-time 8 --output D:\АМО\lab06\evidence\k8s-20261211-183143-339\.response.tmp --write-out %{http_code} http://127.0.0.1:18086/infer?size=paragraph
+HTTP 200
+{"model_version":"v2.0","result":"Sed aliquam modi eius porro quisquam. Non non adipisci dolor eius ut est. Consectetur quiquia neque porro non est sit. Consectetur eius ipsum eius voluptatem etincidunt. Voluptatem quaerat modi quisquam. Ipsum quisquam adipisci quaerat dolore. Consectetur amet amet numquam sit quaerat magnam modi. Eius amet magnam sed etincidunt labore. Ipsum est dolor dolore. Aliquam dolorem numquam dolorem tempora sed."}

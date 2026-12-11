@@ -1,0 +1,119 @@
+> docker --context desktop-linux build -t inference-api:v1.0 --build-arg MODEL_VERSION=v1.0 --build-arg FAULT_MODE=both app
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 368B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 1.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 59B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 64B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.1s done
+#5 DONE 0.1s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 DONE 0.1s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY main.py .
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 exporting manifest sha256:2f37959cfa858ae46babbc185f31ddefa69d24440c65a7a0c14fa1de8b5a8d8b 0.0s done
+#10 exporting config sha256:bbb0b72c6c41be1c5697281204d50eecdf59fdb6d8e1d57c73058c9ad2f0f9c3 0.0s done
+#10 exporting attestation manifest sha256:2bec3173735522f2715eaaaacf20650f6786ea66e11a6546a141ab3dc9063601 0.0s done
+#10 exporting manifest list sha256:7ce6754c95c9340aa4c4fb12a3415a88ec80dc16721c26dba44154450c83b7ca 0.0s done
+#10 naming to docker.io/library/inference-api:v1.0
+#10 naming to docker.io/library/inference-api:v1.0 done
+#10 unpacking to docker.io/library/inference-api:v1.0 0.0s done
+#10 DONE 0.3s
+> docker --context desktop-linux image save --platform=linux/amd64 --output D:\АМО\lab06\evidence\k8s-20261211-183143-339\image-v1.0-both.tar inference-api:v1.0
+> minikube image load --overwrite=true D:\АМО\lab06\evidence\k8s-20261211-183143-339\image-v1.0-both.tar
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 rollout restart deployment/inference-api
+deployment.apps/inference-api restarted
+> curl.exe --silent --show-error --max-time 8 --output D:\АМО\lab06\evidence\k8s-20261211-183143-339\.response.tmp --write-out %{http_code} http://127.0.0.1:18086/health
+HTTP 500
+Internal Server Error
+> curl.exe --silent --show-error --max-time 8 --output D:\АМО\lab06\evidence\k8s-20261211-183143-339\.response.tmp --write-out %{http_code} http://127.0.0.1:18086/infer
+HTTP 500
+Internal Server Error
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get pods -l app=inference-api -o wide
+NAME                             READY   STATUS    RESTARTS   AGE    IP            NODE       NOMINATED NODE   READINESS GATES
+inference-api-6c5dd46b6c-drvll   0/1     Running   0          4s     10.244.0.12   minikube   <none>           <none>
+inference-api-bd7d4d65f-v69bw    1/1     Running   0          8m9s   10.244.0.11   minikube   <none>           <none>
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 get endpointslice -l kubernetes.io/service-name=inference-api -o custom-columns=PODS:.endpoints[*].targetRef.name,READY:.endpoints[*].conditions.ready
+PODS                                                           READY
+inference-api-bd7d4d65f-v69bw,inference-api-6c5dd46b6c-drvll   true,false
+> D:/AMO-Lab06-runtime/bin\kubectl.exe --context minikube -n ml-inference-student01 describe pod inference-api-6c5dd46b6c-drvll
+Name:             inference-api-6c5dd46b6c-drvll
+Namespace:        ml-inference-student01
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Fri, 11 Dec 2026 18:44:32 +0500
+Labels:           app=inference-api
+                  pod-template-hash=6c5dd46b6c
+Annotations:      kubectl.kubernetes.io/restartedAt: 2026-12-11T18:44:32+05:00
+Status:           Running
+IP:               10.244.0.12
+IPs:
+  IP:           10.244.0.12
+Controlled By:  ReplicaSet/inference-api-6c5dd46b6c
+Containers:
+  inference-api:
+    Container ID:   containerd://8991a73ab43dd5c14920378a7b9cd75502c1b2350a7bc1eb4d5e7da09677661b
+    Image:          inference-api:v1.0
+    Image ID:       sha256:bbb0b72c6c41be1c5697281204d50eecdf59fdb6d8e1d57c73058c9ad2f0f9c3
+    Port:           8000/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Fri, 11 Dec 2026 18:44:34 +0500
+    Ready:          False
+    Restart Count:  0
+    Readiness:      http-get http://:8000/health delay=3s timeout=1s period=5s #success=1 #failure=3
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-gnwj5 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-gnwj5:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  5s    default-scheduler  Successfully assigned ml-inference-student01/inference-api-6c5dd46b6c-drvll to minikube
+  Normal  Pulled     4s    kubelet            Container image "inference-api:v1.0" already present on machine
+  Normal  Created    3s    kubelet            Created container: inference-api
+  Normal  Started    3s    kubelet            Started container inference-api
